@@ -1,0 +1,51 @@
+{
+    "title": "Iris classification (starter)",
+    "description": "Load data, split, scale, train a TF.js model and evaluate accuracy.",
+    "pipeline": [
+        {
+            "id": "ds_1",
+            "type": "DataSource",
+            "params": {
+                "name": "Iris (built-in)"
+            }
+        },
+        {
+            "id": "split_1",
+            "type": "TrainTestSplit",
+            "params": {
+                "testSize": "0.2",
+                "randomSeed": "42"
+            }
+        },
+        {
+            "id": "scale_1",
+            "type": "StandardScaler",
+            "params": {}
+        },
+        {
+            "id": "model_1",
+            "type": "Model",
+            "params": {
+                "epochs": "50",
+                "batchSize": "16",
+                "learningRate": "0.01"
+            }
+        },
+        {
+            "id": "eval_1",
+            "type": "Evaluate",
+            "params": {}
+        }
+    ],
+    "assertions": [
+        {
+            "type": "node-exists",
+            "nodeType": "Model"
+        },
+        {
+            "type": "metric-threshold",
+            "metric": "accuracy",
+            "min": 0.6
+        }
+    ]
+}
