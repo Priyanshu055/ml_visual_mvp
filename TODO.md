@@ -1,3 +1,0 @@
-- [x] Modify executor.js to return preprocessed datasets (X_train, y_train, X_test, y_test) along with metrics in the Evaluate node.
-- [x] Update App.js to log the returned datasets after pipeline execution.
-- [ ] Test the pipeline to ensure datasets are returned and logged correctly.
