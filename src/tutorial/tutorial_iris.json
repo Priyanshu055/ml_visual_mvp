@@ -26,8 +26,8 @@
             "id": "model_1",
             "type": "Model",
             "params": {
-                "epochs": "50",
-                "batchSize": "16",
+                "epochs": "100",
+                "batchSize": "8",
                 "learningRate": "0.01"
             }
         },

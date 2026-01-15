@@ -105,9 +105,9 @@ ml-visual-mvp/
 - No parameters (automatically scales features)
 
 ### Model
-- **epochs**: Number of training epochs (default: 50)
-- **batchSize**: Batch size for training (default: 16)
-- **learningRate**: Learning rate for optimizer (default: 0.1)
+- **epochs**: Number of training epochs (default: 100)
+- **batchSize**: Batch size for training (default: 8)
+- **learningRate**: Learning rate for optimizer (default: 0.01)
 
 ### Evaluate
 - No parameters (evaluates on test set)

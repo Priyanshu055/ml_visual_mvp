@@ -54,9 +54,9 @@ export default function App() {
         const id = `${type}_${Date.now()}`;
         const defaultParams = {
             DataSource: { name: uploadedDataset || "Iris (built-in)" },
-            TrainTestSplit: { testSize: 0.2, randomSeed: 42 },
+            TrainTestSplit: { testSize: 0.3, randomSeed: 42 },
             StandardScaler: {},
-            Model: { epochs: 50, batchSize: 16, learningRate: 0.1 },
+            Model: { epochs: 100, batchSize: 8, learningRate: 0.01 },
             Evaluate: {}
         }[type] || {};
         setNodes((s) => [...s, { id, type, params: defaultParams }]);

@@ -55,7 +55,8 @@ async function runLinearPipeline({ nodes, dataset }, logger = (m) => { }) {
             const numClasses = state.y_train[0].length;
 
             const model = tf.sequential();
-            model.add(tf.layers.dense({ units: 16, activation: "relu", inputShape: [numFeatures] }));
+            model.add(tf.layers.dense({ units: 8, activation: "relu", inputShape: [numFeatures], kernelRegularizer: tf.regularizers.l2({ l2: 0.01 }) }));
+            model.add(tf.layers.dropout({ rate: 0.2 }));
             model.add(tf.layers.dense({ units: numClasses, activation: "softmax" }));
 
             model.compile({
@@ -69,9 +70,10 @@ async function runLinearPipeline({ nodes, dataset }, logger = (m) => { }) {
                 epochs,
                 batchSize,
                 shuffle: true,
+                validationSplit: 0.2,
                 callbacks: {
                     onEpochEnd: async (epoch, logs) => {
-                        logger(`Epoch ${epoch + 1}/${epochs} loss=${logs.loss.toFixed(4)} acc=${(logs.acc || logs.acc).toFixed(4)}`);
+                        logger(`Epoch ${epoch + 1}/${epochs} loss=${logs.loss.toFixed(4)} acc=${(logs.acc || logs.acc).toFixed(4)} val_loss=${logs.val_loss.toFixed(4)} val_acc=${(logs.val_acc || logs.val_acc).toFixed(4)}`);
                     }
                 }
             });
